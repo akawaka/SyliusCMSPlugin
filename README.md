@@ -59,7 +59,7 @@ bin/console doctrine:migrations:migrate
 The page builder is a JavaScript entry that must be part of your **admin** Webpack Encore build. Install its dependencies and add the entry:
 
 ```bash
-yarn add @hotwired/stimulus sortablejs suneditor
+yarn add @hotwired/stimulus cropperjs@^1.6 sortablejs suneditor
 ```
 
 ```js
