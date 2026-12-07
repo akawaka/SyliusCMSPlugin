@@ -1,0 +1,38 @@
+{% block akawaka_cms_media_picker_widget %}
+    {% set labels = {
+        title: 'akawaka_cms.media.picker.title'|trans,
+        search: 'akawaka_cms.media.picker.search'|trans,
+        upload: 'akawaka_cms.media.picker.upload'|trans,
+        close: 'akawaka_cms.media.picker.close'|trans,
+        more: 'akawaka_cms.media.picker.more'|trans,
+        crop: 'akawaka_cms.media.picker.crop'|trans,
+        empty: 'akawaka_cms.media.picker.empty'|trans,
+        loading: 'akawaka_cms.media.picker.loading'|trans,
+        load_error: 'akawaka_cms.media.picker.load_error'|trans,
+        missing: 'akawaka_cms.media.picker.missing'|trans,
+        uploading: 'akawaka_cms.media.uploading'|trans,
+        crop_title: 'akawaka_cms.media.crop.title'|trans,
+        crop_apply: 'akawaka_cms.media.crop.apply'|trans,
+        cancel: 'akawaka_cms.media.crop.cancel'|trans,
+        ratio_free: 'akawaka_cms.media.crop.ratio_free'|trans,
+    } %}
+    <div class="akb-media-field"
+         data-controller="akawaka-cms-media-picker"
+         data-akawaka-cms-media-picker-list-url-value="{{ path('akawaka_cms_admin_media_list') }}"
+         data-akawaka-cms-media-picker-upload-url-value="{{ path('akawaka_cms_admin_media_upload') }}"
+         data-akawaka-cms-media-picker-csrf-value="{{ csrf_token('akawaka_cms_media') }}"
+         data-akawaka-cms-media-picker-labels-value="{{ labels|json_encode }}">
+        {% set type = 'hidden' %}
+        {% set attr = attr|merge({'data-akawaka-cms-media-picker-target': 'input'}) %}
+        {{- block('form_widget_simple') -}}
+        <div class="akb-media-field__box">
+            <img class="akb-media-field__preview" alt="" data-akawaka-cms-media-picker-target="preview" hidden>
+            <div class="text-secondary small" data-akawaka-cms-media-picker-target="empty">{{ 'akawaka_cms.media.picker.none'|trans }}</div>
+            <div class="small text-truncate" data-akawaka-cms-media-picker-target="name"></div>
+        </div>
+        <div class="d-flex gap-2 mt-2">
+            <button type="button" class="btn btn-sm btn-outline-primary" data-action="akawaka-cms-media-picker#open">{{ 'akawaka_cms.media.picker.choose'|trans }}</button>
+            <button type="button" class="btn btn-sm" data-akawaka-cms-media-picker-target="clear" data-action="akawaka-cms-media-picker#clear" hidden>{{ 'akawaka_cms.media.picker.remove'|trans }}</button>
+        </div>
+    </div>
+{% endblock %}

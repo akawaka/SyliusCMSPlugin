@@ -21,6 +21,9 @@ final class AkawakaSyliusCMSExtension extends AbstractResourceExtension implemen
         $config = $this->processConfiguration(new Configuration(), $configs);
         $container->setParameter('akawaka_cms.hook_prefixes', array_values($config['hook_prefixes']));
         $container->setAlias('akawaka_cms.preview_cache', $config['preview_cache_pool']);
+        $container->setParameter('akawaka_cms.media.allowed_filters', array_values($config['media']['allowed_filters']));
+        $container->setParameter('akawaka_cms.media.mime_types', array_values($config['media']['mime_types']));
+        $container->setParameter('akawaka_cms.media.max_size', $config['media']['max_size']);
 
         // Custom block types (in the host application) are registered just by implementing the interface.
         $container->registerForAutoconfiguration(BlockTypeInterface::class)->addTag('akawaka_cms.block_type');
@@ -50,6 +53,18 @@ final class AkawakaSyliusCMSExtension extends AbstractResourceExtension implemen
                         ],
                     ],
                 ],
+            ],
+        ]);
+
+        // Media of the library are stored by Sylius' image uploader, so the filters read them from the same place.
+        $thumbnail = ['quality' => 80, 'format' => 'webp'];
+        $container->prependExtensionConfig('liip_imagine', [
+            'filter_sets' => [
+                'akawaka_cms_thumbnail' => ['filters' => ['thumbnail' => ['size' => [200, 200], 'mode' => 'outbound']]] + $thumbnail,
+                'akawaka_cms_small' => ['filters' => ['thumbnail' => ['size' => [320, 240], 'mode' => 'inset']]] + $thumbnail,
+                'akawaka_cms_medium' => ['filters' => ['thumbnail' => ['size' => [640, 480], 'mode' => 'inset']]] + $thumbnail,
+                'akawaka_cms_large' => ['filters' => ['thumbnail' => ['size' => [1280, 960], 'mode' => 'inset']]] + $thumbnail,
+                'akawaka_cms_original' => $thumbnail,
             ],
         ]);
 

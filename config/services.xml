@@ -130,6 +130,64 @@
             <tag name="form.type" />
         </service>
 
+        <service id="AKAWAKA\SyliusCMSPlugin\Form\Type\MediaType">
+            <argument>%akawaka_cms.model.media.class%</argument>
+            <argument>%akawaka_cms.form.type.media.validation_groups%</argument>
+            <argument key="$mimeTypes">%akawaka_cms.media.mime_types%</argument>
+            <argument key="$maxSize">%akawaka_cms.media.max_size%</argument>
+            <tag name="form.type" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Form\Type\MediaTranslationType">
+            <argument>%akawaka_cms.model.media_translation.class%</argument>
+            <argument>%akawaka_cms.form.type.media_translation.validation_groups%</argument>
+            <tag name="form.type" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Form\Type\MediaFilterType" />
+        <service id="AKAWAKA\SyliusCMSPlugin\Form\Type\MediaPickerType" />
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Media\FilterProvider">
+            <argument key="$filterConfiguration" type="service" id="liip_imagine.filter.configuration" />
+            <argument key="$allowedFilters">%akawaka_cms.media.allowed_filters%</argument>
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Media\MediaUrlResolver">
+            <argument key="$cacheManager" type="service" id="liip_imagine.cache.manager" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Media\MediaPayload">
+            <argument key="$cacheManager" type="service" id="liip_imagine.cache.manager" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Media\MediaProcessor">
+            <argument key="$uploader" type="service" id="sylius.uploader.image" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Twig\MediaExtension">
+            <argument key="$repository" type="service" id="akawaka_cms.repository.media" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\EventListener\MediaUploadListener">
+            <tag name="kernel.event_listener" event="akawaka_cms.media.pre_create" />
+            <tag name="kernel.event_listener" event="akawaka_cms.media.pre_update" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Controller\Admin\Media\ListController" public="true">
+            <argument key="$repository" type="service" id="akawaka_cms.repository.media" />
+            <tag name="controller.service_arguments" />
+        </service>
+
+        <service id="AKAWAKA\SyliusCMSPlugin\Controller\Admin\Media\UploadController" public="true">
+            <argument key="$mediaFactory" type="service" id="akawaka_cms.factory.media" />
+            <argument key="$mediaTranslationFactory" type="service" id="akawaka_cms.factory.media_translation" />
+            <argument key="$repository" type="service" id="akawaka_cms.repository.media" />
+            <argument key="$csrfTokenManager" type="service" id="security.csrf.token_manager" />
+            <argument key="$mimeTypes">%akawaka_cms.media.mime_types%</argument>
+            <argument key="$maxSize">%akawaka_cms.media.max_size%</argument>
+            <tag name="controller.service_arguments" />
+        </service>
+
         <service id="AKAWAKA\SyliusCMSPlugin\Form\Type\ContentBlockTranslationType">
             <argument>%akawaka_cms.model.content_block_translation.class%</argument>
             <argument>%akawaka_cms.form.type.content_block_translation.validation_groups%</argument>

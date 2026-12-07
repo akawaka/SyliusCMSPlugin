@@ -65,3 +65,17 @@ sylius_twig_hooks:
                     graph: akawaka_cms_content_block
                     route_prefix: akawaka_cms_admin_content_block
                 priority: 50
+
+        'sylius_admin.media.create.content.form':
+            sections:
+                enabled: false
+            fields:
+                template: '@AkawakaSyliusCMSPlugin/admin/media/form.html.twig'
+                priority: 0
+
+        'sylius_admin.media.update.content.form':
+            sections:
+                enabled: false
+            fields:
+                template: '@AkawakaSyliusCMSPlugin/admin/media/form.html.twig'
+                priority: 0

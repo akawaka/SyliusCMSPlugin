@@ -8,6 +8,7 @@ use AKAWAKA\SyliusCMSPlugin\Entity\ContentBlock;
 use AKAWAKA\SyliusCMSPlugin\Entity\ContentBlockTranslation;
 use AKAWAKA\SyliusCMSPlugin\Entity\Homepage;
 use AKAWAKA\SyliusCMSPlugin\Entity\HomepageTranslation;
+use AKAWAKA\SyliusCMSPlugin\Entity\Media;
 use AKAWAKA\SyliusCMSPlugin\Entity\Page;
 use AKAWAKA\SyliusCMSPlugin\Entity\PageTranslation;
 use AKAWAKA\SyliusCMSPlugin\Enum\PageStatus;
@@ -165,6 +166,12 @@ abstract class FunctionalTestCase extends WebTestCase
         foreach ($em->getRepository(ContentBlock::class)->findAll() as $block) {
             if (str_starts_with((string) $block->getCode(), self::CODE_PREFIX)) {
                 $em->remove($block);
+            }
+        }
+
+        foreach ($em->getRepository(Media::class)->findAll() as $media) {
+            if (str_starts_with((string) $media->getName(), self::CODE_PREFIX)) {
+                $em->remove($media);
             }
         }
 

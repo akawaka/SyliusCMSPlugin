@@ -27,6 +27,6 @@ final class ImageBlockType extends AbstractBlockType
 
     public function getDefaults(): array
     {
-        return ['src' => '', 'alt' => '', 'link' => ''];
+        return ['media' => '', 'filter' => 'akawaka_cms_large', 'src' => '', 'alt' => '', 'link' => ''];
     }
 }

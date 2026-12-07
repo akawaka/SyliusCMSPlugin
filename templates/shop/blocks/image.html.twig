@@ -1,4 +1,5 @@
-{% set img %}<img src="{{ props.src }}" alt="{{ props.alt }}" class="img-fluid w-100" loading="lazy">{% endset %}
+{% set url = akawaka_cms_media_url(props.media|default(''), props.filter|default(''), props.src|default('')) %}
+{% set img %}<img src="{{ url }}" alt="{{ props.alt ?: akawaka_cms_media_alt(props.media|default('')) }}" class="img-fluid w-100" loading="lazy">{% endset %}
 <div class="cms-block cms-image container py-3" data-cms-block="{{ block.id }}">
     {% if props.link %}<a href="{{ props.link }}">{{ img }}</a>{% else %}{{ img }}{% endif %}
 </div>

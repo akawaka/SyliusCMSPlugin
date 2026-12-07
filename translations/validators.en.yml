@@ -1,4 +1,7 @@
 akawaka_cms:
+    block:
+        image:
+            media_or_src: Choose an image from the library or enter an image URL.
     content_block:
         code:
             unique: A content block with this code already exists.

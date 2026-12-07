@@ -4,6 +4,7 @@ akawaka_cms:
         pages: Pages
         homepage: Accueil
         content_blocks: Blocs CMS
+        media: Médiathèque
     ui:
         pages: Pages
         page: Page
@@ -11,6 +12,8 @@ akawaka_cms:
         content: Contenu
         publication: Publication
         updated_at: Mis à jour le
+        media: Médiathèque
+        created_at: Créé le
         publish: Publier
         view_page: Voir la page
         unpublish: Dépublier
@@ -85,7 +88,39 @@ akawaka_cms:
         desktop: 'Bureau'
         refresh: 'Actualiser'
         open: 'Ouvrir dans un nouvel onglet'
+    media:
+        uploading: Envoi en cours…
+        crop:
+            title: Recadrer l'image
+            apply: Recadrer
+            cancel: Annuler
+            ratio_free: Libre
+            button: Recadrer l'image
+            help: "L'image recadrée est enregistrée comme un nouveau média ; l'original est conservé."
+        picker:
+            title: Médiathèque
+            search: Rechercher…
+            upload: Envoyer une image
+            close: Fermer
+            more: Charger plus
+            crop: Recadrer
+            empty: "Aucune image pour l'instant. Envoyez-en une."
+            loading: Chargement…
+            load_error: "La médiathèque n'a pas pu être chargée."
+            missing: "Ce média n'existe plus."
+            none: Aucune image sélectionnée
+            choose: Choisir une image
+            remove: Retirer
     form:
+        media:
+            file: Fichier
+            name: Nom
+            name_help: 'Affiché dans la médiathèque. Le nom du fichier est utilisé si vide.'
+            alt: Texte alternatif
+            alt_help: "Décrit l'image pour l'accessibilité et le référencement."
+            preview: Aperçu
+            dimensions: Dimensions
+            size: Poids
         content_block:
             name: Nom
             placements: Hooks
@@ -112,13 +147,20 @@ akawaka_cms:
         image:
             label: "Image"
             src: "URL de l'image"
+            media: "Image de la médiathèque"
+            filter: "Filtre d'image"
+            src_help: "Utilisée uniquement si aucune image de la médiathèque n'est choisie."
             alt: "Texte alternatif"
+            alt_help: "Laisser vide pour utiliser le texte alternatif du média."
             link: "Lien (optionnel)"
         banner:
             label: "Bannière"
             title: "Titre"
             subtitle: "Sous-titre"
             image: "URL de l'image de fond"
+            media: "Image de fond de la médiathèque"
+            filter: "Filtre d'image"
+            image_help: "Utilisée uniquement si aucune image de la médiathèque n'est choisie."
             button_label: "Libellé du bouton"
             button_url: "URL du bouton"
         columns:

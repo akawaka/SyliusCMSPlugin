@@ -42,5 +42,14 @@ final class AdminMenuListener
             ->setLabel('akawaka_cms.menu.pages')
             ->setLabelAttribute('icon', 'tabler:files')
         ;
+
+        $cms
+            ->addChild('media', ['route' => 'akawaka_cms_admin_media_index', 'extras' => ['routes' => [
+                ['route' => 'akawaka_cms_admin_media_create'],
+                ['route' => 'akawaka_cms_admin_media_update'],
+            ]]])
+            ->setLabel('akawaka_cms.menu.media')
+            ->setLabelAttribute('icon', 'tabler:photo')
+        ;
     }
 }
