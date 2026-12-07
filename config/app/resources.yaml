@@ -5,6 +5,8 @@ parameters:
     akawaka_cms.form.type.homepage_translation.validation_groups: ['akawaka_cms']
     akawaka_cms.form.type.content_block.validation_groups: ['akawaka_cms']
     akawaka_cms.form.type.content_block_translation.validation_groups: ['akawaka_cms']
+    akawaka_cms.form.type.media.validation_groups: ['akawaka_cms']
+    akawaka_cms.form.type.media_translation.validation_groups: ['akawaka_cms']
 
 sylius_resource:
     resources:
@@ -47,3 +49,16 @@ sylius_resource:
                     model: AKAWAKA\SyliusCMSPlugin\Entity\ContentBlockTranslation
                     interface: AKAWAKA\SyliusCMSPlugin\Entity\ContentBlockTranslationInterface
                     form: AKAWAKA\SyliusCMSPlugin\Form\Type\ContentBlockTranslationType
+        akawaka_cms.media:
+            driver: doctrine/orm
+            classes:
+                model: AKAWAKA\SyliusCMSPlugin\Entity\Media
+                interface: AKAWAKA\SyliusCMSPlugin\Entity\MediaInterface
+                factory: Sylius\Resource\Factory\Factory
+                repository: AKAWAKA\SyliusCMSPlugin\Repository\MediaRepository
+                form: AKAWAKA\SyliusCMSPlugin\Form\Type\MediaType
+            translation:
+                classes:
+                    model: AKAWAKA\SyliusCMSPlugin\Entity\MediaTranslation
+                    interface: AKAWAKA\SyliusCMSPlugin\Entity\MediaTranslationInterface
+                    form: AKAWAKA\SyliusCMSPlugin\Form\Type\MediaTranslationType

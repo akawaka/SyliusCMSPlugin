@@ -592,3 +592,146 @@ $akb-text-muted: var(--tblr-secondary, #667382);
         margin-left: -1rem;
     }
 }
+
+// ---------------------------------------------------------------- media library
+
+.akb-media-field {
+    &__box {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem;
+        border: 1px dashed $akb-border;
+        border-radius: 0.375rem;
+    }
+
+    &__preview {
+        max-width: 100%;
+        max-height: 8rem;
+        object-fit: contain;
+        align-self: flex-start;
+    }
+}
+
+.akb-dialog {
+    width: min(64rem, 94vw);
+    max-height: 90vh;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+
+    &[open] {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    &__header,
+    &__footer {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid $akb-border;
+    }
+
+    &__header .form-control {
+        flex: 1;
+    }
+
+    &__footer {
+        justify-content: flex-end;
+        border-top: 1px solid $akb-border;
+        border-bottom: 0;
+    }
+
+    &__ratios {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-left: auto;
+
+        .active {
+            background: $akb-primary;
+            color: #fff;
+        }
+    }
+
+    &__body {
+        flex: 1;
+        min-height: 12rem;
+        padding: 1rem;
+        overflow: auto;
+    }
+}
+
+.akb-crop {
+    padding: 0;
+    background: #222;
+
+    &__image {
+        display: block;
+        max-width: 100%;
+        max-height: 70vh;
+    }
+}
+
+.akb-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 0.75rem;
+}
+
+.akb-media-card {
+    position: relative;
+    border: 1px solid $akb-border;
+    border-radius: 0.375rem;
+    overflow: hidden;
+
+    &__pick {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        text-align: left;
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        span {
+            display: block;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        &:hover {
+            outline: 2px solid $akb-primary;
+        }
+    }
+
+    &__crop {
+        position: absolute;
+        top: 0.25rem;
+        right: 0.25rem;
+        opacity: 0;
+        background: #fff;
+    }
+
+    &:hover &__crop,
+    &:focus-within &__crop {
+        opacity: 1;
+    }
+}

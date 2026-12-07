@@ -4,6 +4,7 @@ akawaka_cms:
         pages: Pages
         homepage: Homepage
         content_blocks: Content blocks
+        media: Media library
     ui:
         pages: Pages
         page: Page
@@ -11,6 +12,8 @@ akawaka_cms:
         content: Content
         publication: Publication
         updated_at: Updated at
+        media: Media library
+        created_at: Created at
         publish: Publish
         view_page: View the page
         unpublish: Unpublish
@@ -85,7 +88,39 @@ akawaka_cms:
         desktop: 'Desktop'
         refresh: 'Refresh'
         open: 'Open in a new tab'
+    media:
+        uploading: Uploading…
+        crop:
+            title: Crop the image
+            apply: Crop
+            cancel: Cancel
+            ratio_free: Free
+            button: Crop the image
+            help: 'The cropped image is saved as a new media; the original is kept.'
+        picker:
+            title: Media library
+            search: Search…
+            upload: Upload an image
+            close: Close
+            more: Load more
+            crop: Crop
+            empty: No image yet. Upload one.
+            loading: Loading…
+            load_error: The library could not be loaded.
+            missing: This media no longer exists.
+            none: No image selected
+            choose: Choose an image
+            remove: Remove
     form:
+        media:
+            file: File
+            name: Name
+            name_help: 'Shown in the library. The file name is used when empty.'
+            alt: Alternative text
+            alt_help: 'Describes the image for accessibility and search engines.'
+            preview: Preview
+            dimensions: Dimensions
+            size: Size
         content_block:
             name: Name
             placements: Hooks
@@ -112,13 +147,20 @@ akawaka_cms:
         image:
             label: "Image"
             src: "Image URL"
+            media: "Image from the library"
+            filter: "Image filter"
+            src_help: "Used only when no image is chosen from the library."
             alt: "Alternative text"
+            alt_help: "Leave empty to use the alternative text of the media."
             link: "Link (optional)"
         banner:
             label: "Banner"
             title: "Title"
             subtitle: "Subtitle"
             image: "Background image URL"
+            media: "Background image from the library"
+            filter: "Image filter"
+            image_help: "Used only when no image is chosen from the library."
             button_label: "Button label"
             button_url: "Button URL"
         columns:

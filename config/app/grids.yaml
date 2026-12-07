@@ -233,3 +233,60 @@ sylius_grid:
                 bulk:
                     delete:
                         type: delete
+        akawaka_cms_admin_media:
+            driver:
+                name: doctrine/orm
+                options:
+                    class: "%akawaka_cms.model.media.class%"
+                    repository:
+                        method: createListQueryBuilder
+                        arguments: ["expr:service('sylius.context.locale').getLocaleCode()"]
+            sorting:
+                createdAt: desc
+            fields:
+                thumbnail:
+                    type: twig
+                    label: akawaka_cms.form.media.preview
+                    path: .
+                    options:
+                        template: '@AkawakaSyliusCMSPlugin/admin/media/grid/field/thumbnail.html.twig'
+                name:
+                    type: string
+                    label: akawaka_cms.form.media.name
+                    sortable: ~
+                dimensions:
+                    type: twig
+                    label: akawaka_cms.form.media.dimensions
+                    path: .
+                    options:
+                        template: '@AkawakaSyliusCMSPlugin/admin/media/grid/field/dimensions.html.twig'
+                size:
+                    type: twig
+                    label: akawaka_cms.form.media.size
+                    sortable: ~
+                    options:
+                        template: '@AkawakaSyliusCMSPlugin/admin/media/grid/field/size.html.twig'
+                createdAt:
+                    type: datetime
+                    label: akawaka_cms.ui.created_at
+                    sortable: ~
+            filters:
+                search:
+                    type: string
+                    label: sylius.ui.search
+                    options:
+                        fields: [name, translation.alt]
+                    form_options:
+                        type: !php/const Sylius\Component\Grid\Filter\StringFilter::TYPE_CONTAINS
+            actions:
+                main:
+                    create:
+                        type: create
+                item:
+                    update:
+                        type: update
+                    delete:
+                        type: delete
+                bulk:
+                    delete:
+                        type: delete

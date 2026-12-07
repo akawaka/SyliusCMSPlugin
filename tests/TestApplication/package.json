@@ -1,5 +1,6 @@
 {
     "dependencies": {
+        "cropperjs": "^1.6.2",
         "sortablejs": "^1.15.6",
         "suneditor": "^3.3.3"
     }
