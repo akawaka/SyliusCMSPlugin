@@ -1,0 +1,5 @@
+{% if data.path %}
+    <img src="{{ data.path|imagine_filter('akawaka_cms_thumbnail') }}" alt="{{ data.alt|default(data.name) }}" width="64" height="64" class="rounded" style="object-fit: cover;">
+{% else %}
+    <span class="text-secondary">—</span>
+{% endif %}

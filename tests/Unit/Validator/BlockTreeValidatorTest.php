@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\AKAWAKA\SyliusCMSPlugin\Unit\Validator;
 
+use AKAWAKA\SyliusCMSPlugin\Form\Type\MediaFilterType;
+use AKAWAKA\SyliusCMSPlugin\Media\FilterProvider;
 use AKAWAKA\SyliusCMSPlugin\Validator\BlockTreeValidator;
+use Liip\ImagineBundle\Imagine\Filter\FilterConfiguration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Csrf\CsrfExtension;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Forms;
+use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Validator\Validation;
 use Tests\AKAWAKA\SyliusCMSPlugin\Unit\BlockFactoryTrait;
@@ -24,6 +28,9 @@ final class BlockTreeValidatorTest extends TestCase
         $formFactory = Forms::createFormFactoryBuilder()
             ->addExtension(new CsrfExtension(new CsrfTokenManager()))
             ->addExtension(new ValidatorExtension(Validation::createValidator()))
+            ->addExtension(new PreloadedExtension([
+                new MediaFilterType(new FilterProvider(new FilterConfiguration(['akawaka_cms_large' => [], 'akawaka_cms_original' => []]))),
+            ], []))
             ->getFormFactory()
         ;
 

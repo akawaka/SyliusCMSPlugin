@@ -1,4 +1,7 @@
 akawaka_cms:
+    block:
+        image:
+            media_or_src: "Choisissez une image de la médiathèque ou saisissez une URL d'image."
     content_block:
         code:
             unique: Un bloc CMS avec ce code existe déjà.

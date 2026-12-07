@@ -1,0 +1,6 @@
+{% if data %}
+    {% set kilobytes = (data / 1024)|round %}
+    {{ kilobytes >= 1024 ? ((kilobytes / 1024)|round(1)) ~ ' MB' : kilobytes ~ ' KB' }}
+{% else %}
+    <span class="text-secondary">—</span>
+{% endif %}

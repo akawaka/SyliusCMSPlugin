@@ -31,6 +31,8 @@ final class BannerBlockType extends AbstractBlockType
         return [
             'title' => '',
             'subtitle' => '',
+            'media' => '',
+            'filter' => 'akawaka_cms_large',
             'image' => '',
             'buttonLabel' => '',
             'buttonUrl' => '',

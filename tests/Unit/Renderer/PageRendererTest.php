@@ -4,7 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\AKAWAKA\SyliusCMSPlugin\Unit\Renderer;
 
+use AKAWAKA\SyliusCMSPlugin\Entity\Media;
+use AKAWAKA\SyliusCMSPlugin\Media\FilterProvider;
+use AKAWAKA\SyliusCMSPlugin\Media\MediaUrlResolver;
 use AKAWAKA\SyliusCMSPlugin\Renderer\PageRenderer;
+use AKAWAKA\SyliusCMSPlugin\Repository\MediaRepository;
+use AKAWAKA\SyliusCMSPlugin\Twig\MediaExtension;
+use Liip\ImagineBundle\Imagine\Cache\CacheManager;
+use Liip\ImagineBundle\Imagine\Filter\FilterConfiguration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\Translation\IdentityTranslator;
@@ -25,6 +32,17 @@ final class PageRendererTest extends TestCase
 
         $twig = new Environment($loader, ['strict_variables' => true]);
         $twig->addExtension(new TranslationExtension(new IdentityTranslator()));
+
+        $cacheManager = $this->createStub(CacheManager::class);
+        $cacheManager->method('getBrowserPath')->willReturnCallback(static fn (string $path, string $filter): string => "/cache/$filter/$path");
+        $filters = new FilterProvider(new FilterConfiguration(['akawaka_cms_small' => [], 'akawaka_cms_original' => []]));
+        $media = new Media();
+        $media->setCurrentLocale('en_US');
+        $media->setFallbackLocale('en_US');
+        $media->setAlt('Alt of the media');
+        $repository = $this->createStub(MediaRepository::class);
+        $repository->method('findOneByPath')->willReturnCallback(static fn (string $path): ?Media => 'ab/cd.jpg' === $path ? $media : null);
+        $twig->addExtension(new MediaExtension(new MediaUrlResolver($cacheManager, $filters), $repository));
 
         $this->renderer = new PageRenderer($this->createRegistry(), $twig);
     }
@@ -61,6 +79,30 @@ final class PageRendererTest extends TestCase
         ]);
 
         self::assertStringNotContainsString('<script>', $html);
+    }
+
+    public function testImagesUseTheMediaFilterOrTheLegacyUrl(): void
+    {
+        $html = $this->renderer->render([
+            ['id' => 'm', 'type' => 'image', 'props' => ['media' => 'ab/cd.jpg', 'filter' => 'akawaka_cms_small', 'src' => '/legacy.png']],
+            ['id' => 'l', 'type' => 'image', 'props' => ['src' => '/legacy.png']],
+            ['id' => 'b', 'type' => 'banner', 'props' => ['media' => 'ab/cd.jpg', 'filter' => 'akawaka_cms_small']],
+        ]);
+
+        self::assertStringContainsString('src="/cache/akawaka_cms_small/ab/cd.jpg"', $html);
+        self::assertStringContainsString('src="/legacy.png"', $html);
+        // The URL of the background is escaped for CSS.
+        self::assertStringContainsString('url(\'\2F cache\2F akawaka\5F cms\5F small\2F ab\2F cd\2E jpg\')', $html);
+    }
+
+    public function testTheAltOfTheBlockPrevailsOverTheOneOfTheMedia(): void
+    {
+        $alt = fn (array $props): string => $this->renderer->render([['id' => 'i', 'type' => 'image', 'props' => $props]]);
+
+        self::assertStringContainsString('alt="Alt of the block"', $alt(['media' => 'ab/cd.jpg', 'alt' => 'Alt of the block']));
+        self::assertStringContainsString('alt="Alt of the media"', $alt(['media' => 'ab/cd.jpg']));
+        self::assertStringContainsString('alt=""', $alt(['media' => 'deleted.jpg']));
+        self::assertStringContainsString('alt=""', $alt(['src' => '/legacy.png']));
     }
 
     public function testUnknownBlocksAreSkippedAndDefaultsApplied(): void

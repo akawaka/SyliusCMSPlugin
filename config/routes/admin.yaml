@@ -145,3 +145,30 @@ akawaka_cms_admin_hook_info:
     controller: AKAWAKA\SyliusCMSPlugin\Controller\Admin\HookInfoController
     requirements:
         name: '[^/]+'
+
+akawaka_cms_admin_media:
+    resource: |
+        alias: akawaka_cms.media
+        section: admin
+        templates: "@SyliusAdmin\\shared\\crud"
+        except: ['show']
+        redirect: update
+        grid: akawaka_cms_admin_media
+        permission: true
+        vars:
+            all:
+                header: akawaka_cms.ui.media
+            index:
+                icon: photo
+    type: sylius.resource
+    prefix: /admin/cms
+
+akawaka_cms_admin_media_list:
+    path: /admin/cms/media-library/list
+    methods: [GET]
+    controller: AKAWAKA\SyliusCMSPlugin\Controller\Admin\Media\ListController
+
+akawaka_cms_admin_media_upload:
+    path: /admin/cms/media-library/upload
+    methods: [POST]
+    controller: AKAWAKA\SyliusCMSPlugin\Controller\Admin\Media\UploadController

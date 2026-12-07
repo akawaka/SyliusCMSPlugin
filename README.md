@@ -22,6 +22,7 @@ With strong expertise in PHP and Symfony, AKAWAKA builds web solutions tailored 
 - **Copy the content of one language into another** (undoable).
 - **Homepage**: build the storefront homepage per channel and language, with a safe fallback to the Sylius one (see [Homepage](#homepage)).
 - **Content blocks on twig hooks**: reusable blocks attached, by priority, to one or several Sylius twig hooks chosen in a tree (see [Content blocks](#content-blocks-on-twig-hooks)).
+- **Media library** with upload and crop, and a media picker in the builder to display an image through any LiipImagine filter (see [Media library](#media-library)).
 - **Blocks**: rich text, image, banner, columns, product grid, button, video (YouTube / Vimeo / file), custom HTML. Add your own in a few lines (see [Custom blocks](#custom-blocks)).
 - **SEO**: meta title / description, canonical URL, `hreflang` alternates, Open Graph and Twitter tags.
 - Translations: English and French.
@@ -165,6 +166,27 @@ akawaka_sylius_cms:
 
 How it works: the plugin decorates the twig hooks registry (`sylius_twig_hooks.registry.hookables`) so that published blocks are added to the hookables of the hook being rendered, then sorted by priority with the others. They go through the normal pipeline, so they show up in the Symfony profiler and in the HTML debug comments of the dev environment, and a block is loaded once per request. The blocks are static (they do not receive the context of the hook, such as the current product). If the CMS homepage replaces the Sylius homepage, the hooks of `sylius_shop.homepage.index` are not rendered at all.
 
+### Media library
+
+**CMS → Media library** stores the images of your content (upload, rename, alternative text **per language**, delete). In the builder, the *Image* and *Banner* blocks have a **media picker**: choose an image of the library (or upload one on the spot) and the **LiipImagine filter** it is displayed with. The storefront renders it through the filter (`/media/cache/resolve/{filter}/{path}`), so the image is resized and converted once, then served from the cache.
+
+- **Crop**: crop an image when you upload it, from the *Crop* button of a media in the picker, or from its edit page. Pick a free or fixed ratio (1:1, 4:3, 3:2, 16:9, 21:9). The cropped image is saved as a **new media**: the original is kept, so the blocks already using it are not changed.
+- **Alternative text**: an *Image* block uses its own *Alternative text* when filled, else the one of the media in the visited language (falling back to the default language).
+- **Filters**: the plugin declares `akawaka_cms_small` (320×240), `akawaka_cms_medium` (640×480), `akawaka_cms_large` (1280×960) and `akawaka_cms_original` (no resize), all converted to WebP. The picker also lists **the filter sets of your application**: declare yours in `liip_imagine.filter_sets` and they are available right away. `akawaka_cms_thumbnail` is only used by the admin.
+- **Storage**: files are stored by the Sylius image uploader (`sylius.uploader.image`, i.e. the `sylius_core.images_dir` directory), like product images. Deleting a media deletes its file and its cached variants.
+- **Existing content**: blocks created before the library keep working: the plain image URL is used as long as no media is chosen.
+
+```yaml
+# config/packages/akawaka_cms.yaml
+akawaka_sylius_cms:
+    media:
+        allowed_filters: [akawaka_cms_medium, app_hero]   # empty (default): every filter set
+        mime_types: ['image/jpeg', 'image/png', 'image/webp']
+        max_size: 5242880                                  # bytes (default 10 MB)
+```
+
+In your own templates, `akawaka_cms_media_url(path, filter, fallbackUrl)` returns the URL of a media displayed through a filter.
+
 ## Theming
 
 Every block is rendered by a Twig template. Override any of them in your theme or application:
@@ -274,7 +296,7 @@ Project conventions are listed in [`AGENTS.md`](AGENTS.md).
 
 ## Limitations
 
-- Images are plain URLs (no integration with a media library yet).
+- The crop is destructive on a copy only: the cropped image is a new media (animated GIFs are exported as a still PNG when cropped). SVG is not accepted by the library.
 - Blocks are validated against their form type; the preview of an incomplete page is displayed with warnings instead of being blocked.
 - The storefront routes are not listed in a sitemap: use your sitemap solution of choice with `akawaka_cms_shop_page_show`.
 

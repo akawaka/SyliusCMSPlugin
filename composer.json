@@ -9,6 +9,7 @@
     ],
     "license": "MIT",
     "require": {
+        "liip/imagine-bundle": "^2.13",
         "php": "^8.3",
         "sylius/sylius": "^2.3",
         "symfony/html-sanitizer": "^6.4 || ^7.4"
