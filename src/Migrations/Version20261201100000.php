@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace AKAWAKA\SyliusCMSPlugin\Migrations;
 
+use AKAWAKA\SyliusCMSPlugin\Doctrine\Migrations\GeneratedIdentifier;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
 
 final class Version20261201100000 extends AbstractMigration
@@ -16,11 +18,22 @@ final class Version20261201100000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE akawaka_cms_media (id INT AUTO_INCREMENT NOT NULL, type VARCHAR(255) DEFAULT NULL, path VARCHAR(255) NOT NULL, name VARCHAR(255) NOT NULL, alt VARCHAR(255) DEFAULT NULL, mime_type VARCHAR(100) DEFAULT NULL, size INT DEFAULT NULL, width INT DEFAULT NULL, height INT DEFAULT NULL, created_at DATETIME NOT NULL, INDEX akawaka_cms_media_path_idx (path), PRIMARY KEY (id)) DEFAULT CHARACTER SET UTF8');
+        $media = $schema->createTable('akawaka_cms_media');
+        GeneratedIdentifier::add($schema, $media, $this->platform);
+        $media->addColumn('type', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $media->addColumn('path', Types::STRING, ['length' => 255]);
+        $media->addColumn('name', Types::STRING, ['length' => 255]);
+        $media->addColumn('alt', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $media->addColumn('mime_type', Types::STRING, ['length' => 100, 'notnull' => false]);
+        $media->addColumn('size', Types::INTEGER, ['notnull' => false]);
+        $media->addColumn('width', Types::INTEGER, ['notnull' => false]);
+        $media->addColumn('height', Types::INTEGER, ['notnull' => false]);
+        $media->addColumn('created_at', Types::DATETIME_MUTABLE);
+        $media->addIndex(['path'], 'akawaka_cms_media_path_idx');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('DROP TABLE akawaka_cms_media');
+        GeneratedIdentifier::dropTable($schema, 'akawaka_cms_media', $this->platform);
     }
 }

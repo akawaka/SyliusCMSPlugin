@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace AKAWAKA\SyliusCMSPlugin\Migrations;
 
+use AKAWAKA\SyliusCMSPlugin\Doctrine\Migrations\GeneratedIdentifier;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
 
 final class Version20261017102832 extends AbstractMigration
@@ -16,21 +18,39 @@ final class Version20261017102832 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE akawaka_cms_content_block (id INT AUTO_INCREMENT NOT NULL, code VARCHAR(255) NOT NULL, name VARCHAR(255) NOT NULL, status VARCHAR(16) NOT NULL, placements JSON NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME DEFAULT NULL, UNIQUE INDEX UNIQ_29217BBA77153098 (code), PRIMARY KEY (id)) DEFAULT CHARACTER SET UTF8');
-        $this->addSql('CREATE TABLE akawaka_cms_content_block_channels (content_block_id INT NOT NULL, channel_id INT NOT NULL, INDEX IDX_B8CD06C5BB5A68E3 (content_block_id), INDEX IDX_B8CD06C572F5A1AA (channel_id), PRIMARY KEY (content_block_id, channel_id)) DEFAULT CHARACTER SET UTF8');
-        $this->addSql('CREATE TABLE akawaka_cms_content_block_translation (id INT AUTO_INCREMENT NOT NULL, blocks JSON NOT NULL, locale VARCHAR(255) NOT NULL, translatable_id INT NOT NULL, INDEX IDX_27C3CFB52C2AC5D3 (translatable_id), UNIQUE INDEX akawaka_cms_content_block_translation_unique (translatable_id, locale), PRIMARY KEY (id)) DEFAULT CHARACTER SET UTF8');
-        $this->addSql('ALTER TABLE akawaka_cms_content_block_channels ADD CONSTRAINT FK_B8CD06C5BB5A68E3 FOREIGN KEY (content_block_id) REFERENCES akawaka_cms_content_block (id) ON DELETE CASCADE');
-        $this->addSql('ALTER TABLE akawaka_cms_content_block_channels ADD CONSTRAINT FK_B8CD06C572F5A1AA FOREIGN KEY (channel_id) REFERENCES sylius_channel (id) ON DELETE CASCADE');
-        $this->addSql('ALTER TABLE akawaka_cms_content_block_translation ADD CONSTRAINT FK_27C3CFB52C2AC5D3 FOREIGN KEY (translatable_id) REFERENCES akawaka_cms_content_block (id) ON DELETE CASCADE');
+        $block = $schema->createTable('akawaka_cms_content_block');
+        GeneratedIdentifier::add($schema, $block, $this->platform);
+        $block->addColumn('code', Types::STRING, ['length' => 255]);
+        $block->addColumn('name', Types::STRING, ['length' => 255]);
+        $block->addColumn('status', Types::STRING, ['length' => 16]);
+        $block->addColumn('placements', Types::JSON);
+        $block->addColumn('created_at', Types::DATETIME_MUTABLE);
+        $block->addColumn('updated_at', Types::DATETIME_MUTABLE, ['notnull' => false]);
+        $block->addUniqueIndex(['code'], 'UNIQ_29217BBA77153098');
+
+        $channels = $schema->createTable('akawaka_cms_content_block_channels');
+        $channels->addColumn('content_block_id', Types::INTEGER);
+        $channels->addColumn('channel_id', Types::INTEGER);
+        $channels->setPrimaryKey(['content_block_id', 'channel_id']);
+        $channels->addIndex(['content_block_id'], 'IDX_B8CD06C5BB5A68E3');
+        $channels->addIndex(['channel_id'], 'IDX_B8CD06C572F5A1AA');
+        $channels->addForeignKeyConstraint('akawaka_cms_content_block', ['content_block_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_B8CD06C5BB5A68E3');
+        $channels->addForeignKeyConstraint('sylius_channel', ['channel_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_B8CD06C572F5A1AA');
+
+        $translation = $schema->createTable('akawaka_cms_content_block_translation');
+        GeneratedIdentifier::add($schema, $translation, $this->platform);
+        $translation->addColumn('blocks', Types::JSON);
+        $translation->addColumn('locale', Types::STRING, ['length' => 255]);
+        $translation->addColumn('translatable_id', Types::INTEGER);
+        $translation->addIndex(['translatable_id'], 'IDX_27C3CFB52C2AC5D3');
+        $translation->addUniqueIndex(['translatable_id', 'locale'], 'akawaka_cms_content_block_translation_unique');
+        $translation->addForeignKeyConstraint('akawaka_cms_content_block', ['translatable_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_27C3CFB52C2AC5D3');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE akawaka_cms_content_block_channels DROP FOREIGN KEY FK_B8CD06C5BB5A68E3');
-        $this->addSql('ALTER TABLE akawaka_cms_content_block_channels DROP FOREIGN KEY FK_B8CD06C572F5A1AA');
-        $this->addSql('ALTER TABLE akawaka_cms_content_block_translation DROP FOREIGN KEY FK_27C3CFB52C2AC5D3');
-        $this->addSql('DROP TABLE akawaka_cms_content_block');
-        $this->addSql('DROP TABLE akawaka_cms_content_block_channels');
-        $this->addSql('DROP TABLE akawaka_cms_content_block_translation');
+        GeneratedIdentifier::dropTable($schema, 'akawaka_cms_content_block_translation', $this->platform);
+        $schema->dropTable('akawaka_cms_content_block_channels');
+        GeneratedIdentifier::dropTable($schema, 'akawaka_cms_content_block', $this->platform);
     }
 }

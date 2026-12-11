@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace AKAWAKA\SyliusCMSPlugin\Migrations;
 
+use AKAWAKA\SyliusCMSPlugin\Doctrine\Migrations\GeneratedIdentifier;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
 
 final class Version20261017100034 extends AbstractMigration
@@ -16,17 +18,31 @@ final class Version20261017100034 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('CREATE TABLE akawaka_cms_homepage (id INT AUTO_INCREMENT NOT NULL, status VARCHAR(16) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME DEFAULT NULL, channel_id INT NOT NULL, UNIQUE INDEX UNIQ_26A6312372F5A1AA (channel_id), PRIMARY KEY (id)) DEFAULT CHARACTER SET UTF8');
-        $this->addSql('CREATE TABLE akawaka_cms_homepage_translation (id INT AUTO_INCREMENT NOT NULL, blocks JSON NOT NULL, metaTitle VARCHAR(255) DEFAULT NULL, metaDescription LONGTEXT DEFAULT NULL, ogImage VARCHAR(255) DEFAULT NULL, locale VARCHAR(255) NOT NULL, translatable_id INT NOT NULL, INDEX IDX_3932EBFA2C2AC5D3 (translatable_id), UNIQUE INDEX akawaka_cms_homepage_translation_unique (translatable_id, locale), PRIMARY KEY (id)) DEFAULT CHARACTER SET UTF8');
-        $this->addSql('ALTER TABLE akawaka_cms_homepage ADD CONSTRAINT FK_26A6312372F5A1AA FOREIGN KEY (channel_id) REFERENCES sylius_channel (id) ON DELETE CASCADE');
-        $this->addSql('ALTER TABLE akawaka_cms_homepage_translation ADD CONSTRAINT FK_3932EBFA2C2AC5D3 FOREIGN KEY (translatable_id) REFERENCES akawaka_cms_homepage (id) ON DELETE CASCADE');
+        $homepage = $schema->createTable('akawaka_cms_homepage');
+        GeneratedIdentifier::add($schema, $homepage, $this->platform);
+        $homepage->addColumn('status', Types::STRING, ['length' => 16]);
+        $homepage->addColumn('created_at', Types::DATETIME_MUTABLE);
+        $homepage->addColumn('updated_at', Types::DATETIME_MUTABLE, ['notnull' => false]);
+        $homepage->addColumn('channel_id', Types::INTEGER);
+        $homepage->addUniqueIndex(['channel_id'], 'UNIQ_26A6312372F5A1AA');
+        $homepage->addForeignKeyConstraint('sylius_channel', ['channel_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_26A6312372F5A1AA');
+
+        $translation = $schema->createTable('akawaka_cms_homepage_translation');
+        GeneratedIdentifier::add($schema, $translation, $this->platform);
+        $translation->addColumn('blocks', Types::JSON);
+        $translation->addColumn('metaTitle', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $translation->addColumn('metaDescription', Types::TEXT, ['notnull' => false]);
+        $translation->addColumn('ogImage', Types::STRING, ['length' => 255, 'notnull' => false]);
+        $translation->addColumn('locale', Types::STRING, ['length' => 255]);
+        $translation->addColumn('translatable_id', Types::INTEGER);
+        $translation->addIndex(['translatable_id'], 'IDX_3932EBFA2C2AC5D3');
+        $translation->addUniqueIndex(['translatable_id', 'locale'], 'akawaka_cms_homepage_translation_unique');
+        $translation->addForeignKeyConstraint('akawaka_cms_homepage', ['translatable_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_3932EBFA2C2AC5D3');
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE akawaka_cms_homepage DROP FOREIGN KEY FK_26A6312372F5A1AA');
-        $this->addSql('ALTER TABLE akawaka_cms_homepage_translation DROP FOREIGN KEY FK_3932EBFA2C2AC5D3');
-        $this->addSql('DROP TABLE akawaka_cms_homepage');
-        $this->addSql('DROP TABLE akawaka_cms_homepage_translation');
+        GeneratedIdentifier::dropTable($schema, 'akawaka_cms_homepage_translation', $this->platform);
+        GeneratedIdentifier::dropTable($schema, 'akawaka_cms_homepage', $this->platform);
     }
 }
